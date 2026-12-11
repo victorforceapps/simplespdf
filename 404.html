@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>SimplesPDF</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .steps { padding-left: 1.4em; }
+  .steps li { margin: 12px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+  button.badge { border: 0; font: inherit; cursor: pointer; }
+  .done { color: var(--muted); font-size: 0.9rem; min-height: 1.5em; margin: 4px 0 0; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">SimplesPDF</a>
+</header>
+
+<!-- Invitation to live editing: https://simplespdf.com.br/s/<room>#<key>.<secret>
+     GitHub Pages has no routes, so every /s/... address lands here (404.html).
+     Phones with the app open those links in the app (App Links, assetlinks.json);
+     this page is for the others. The part after "#" (the key) never leaves the
+     browser: this page only copies it to the clipboard, and loads nothing else. -->
+
+<section id="invite-pt" hidden lang="pt-BR">
+  <h1>Convite para editar um PDF junto</h1>
+  <p>Este link abre uma edição ao vivo no SimplesPDF, um editor de PDF para Android.</p>
+
+  <h2>Já tem o app?</h2>
+  <p>Volte à conversa e toque no link de novo: ele abre direto no app. Se abrir esta página outra vez, copie o
+  convite abaixo e, no app, toque em "Entrar numa edição ao vivo": o convite já aparece preenchido.</p>
+
+  <h2>Ainda não tem?</h2>
+  <ol class="steps">
+    <li>Copie o convite:
+      <div class="actions"><button class="badge" type="button" data-copy>Copiar o convite</button></div>
+      <p class="done" data-done aria-live="polite"></p>
+    </li>
+    <li>Instale o SimplesPDF:
+      <div class="actions"><a class="badge ghost" href="https://play.google.com/store/apps/details?id=br.simplespdf.simples_pdf&amp;hl=pt_BR">Baixar no Google Play</a></div>
+    </li>
+    <li>Abra o app e toque em "Entrar numa edição ao vivo". O convite já aparece preenchido: é só tocar em "Entrar".</li>
+  </ol>
+  <p class="note">O PDF vai criptografado, e a chave está só neste link, depois do "#": ela não sai do seu aparelho.
+  <a href="/privacidade/">Política de Privacidade</a></p>
+</section>
+
+<section id="invite-en" hidden lang="en">
+  <h1>An invitation to edit a PDF together</h1>
+  <p>This link opens a live editing in SimplesPDF, a PDF editor for Android.</p>
+
+  <h2>Have the app?</h2>
+  <p>Go back to the chat and tap the link again: it opens right in the app. If this page opens again, copy the
+  invitation below and, in the app, tap "Join live editing": the invitation is already filled in.</p>
+
+  <h2>Don't have it yet?</h2>
+  <ol class="steps">
+    <li>Copy the invitation:
+      <div class="actions"><button class="badge" type="button" data-copy>Copy the invitation</button></div>
+      <p class="done" data-done aria-live="polite"></p>
+    </li>
+    <li>Install SimplesPDF:
+      <div class="actions"><a class="badge ghost" href="https://play.google.com/store/apps/details?id=br.simplespdf.simples_pdf&amp;hl=en">Get it on Google Play</a></div>
+    </li>
+    <li>Open the app and tap "Join live editing". The invitation is already filled in: just tap "Join".</li>
+  </ol>
+  <p class="note">The PDF travels encrypted, and the key is only in this link, after the "#": it never leaves your
+  device. <a href="/privacy/">Privacy Policy</a></p>
+</section>
+
+<section id="broken" hidden>
+  <h1 data-pt="Convite incompleto" data-en="Incomplete invitation"></h1>
+  <p data-pt="Falta um pedaço deste link. Peça o convite de novo a quem mandou, e abra o link inteiro."
+     data-en="Part of this link is missing. Ask whoever sent it for the invitation again, and open the whole link."></p>
+</section>
+
+<section id="missing" hidden>
+  <h1 data-pt="Página não encontrada" data-en="Page not found"></h1>
+  <p><a href="/" data-pt="Ir para o SimplesPDF" data-en="Go to SimplesPDF"></a></p>
+</section>
+</main>
+
+<script>
+(function () {
+  var pt = /^pt\b/i.test(navigator.language || '');
+  var lang = pt ? 'pt' : 'en';
+  document.documentElement.lang = pt ? 'pt-BR' : 'en';
+  // The app's link: /s/<22-character room>#<key>.<secret>
+  var room = /^\/s\/[A-Za-z0-9_-]{22}\/?$/.test(location.pathname);
+  var full = room && /^#[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{22}$/.test(location.hash);
+  var show = !room ? 'missing' : full ? 'invite-' + lang : 'broken';
+  var el = document.getElementById(show);
+  el.hidden = false;
+  [].forEach.call(el.querySelectorAll('[data-pt]'), function (n) { n.textContent = n.getAttribute('data-' + lang); });
+  if (show === 'missing') document.title = (pt ? 'Página não encontrada' : 'Page not found') + ' – SimplesPDF';
+  var button = el.querySelector('[data-copy]'), done = el.querySelector('[data-done]');
+  if (!button) return;
+  var link = location.origin + location.pathname.replace(/\/$/, '') + location.hash;
+  function copied(ok) {
+    done.textContent = ok
+      ? (pt ? 'Convite copiado.' : 'Invitation copied.')
+      : (pt ? 'Não deu para copiar: toque e segure o endereço desta página para copiá-lo.'
+            : "Couldn't copy: touch and hold this page's address to copy it.");
+  }
+  button.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { copied(true); }, function () { copied(false); });
+    } else {
+      copied(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>

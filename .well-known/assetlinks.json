@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.simplespdf.simples_pdf",
+      "sha256_cert_fingerprints": ["83:A0:8A:45:60:72:CF:1E:11:BF:84:FB:CF:46:74:30:5B:1F:E9:AB:C7:17:EC:82:D0:EA:32:BC:84:51:E2:74"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.simplespdf.simples_pdf.teste",
+      "sha256_cert_fingerprints": ["FE:1D:BE:C3:44:E4:0A:EE:F6:4F:02:C5:06:DF:61:90:AA:EB:0C:6D:C6:CB:D2:75:AC:6D:3C:7E:7B:13:8F:85"]
+    }
+  }
+]

@@ -11,7 +11,7 @@
 <main>
 <p class="lang"><a href="../privacidade/">Português</a></p>
 <h1>SimplesPDF Privacy Policy</h1>
-<p class="meta">Effective November 23, 2026</p>
+<p class="meta">Effective December 10, 2026</p>
 
 <p>SimplesPDF is a PDF editor for Android developed by Victor Carvalho Capanema
 (<a href="mailto:victor.forceapps@gmail.com">victor.forceapps@gmail.com</a>). This policy explains
@@ -20,8 +20,13 @@ what data the app uses and where it goes.</p>
 <h2>Summary</h2>
 <ul>
 <li>Your documents, photos, signatures and personal details <strong>stay on your phone</strong>. We never receive them.</li>
-<li>The only exception is converting Word, Excel and PowerPoint files to PDF: only when you ask, the file goes to
-<strong>your own Google Drive</strong>, Google converts it, and the app deletes the copy there right after.</li>
+<li>There are two exceptions, and only when you use them:
+<ul>
+<li>converting Word, Excel and PowerPoint files to PDF: the file goes to <strong>your own Google Drive</strong>,
+Google converts it, and the app deletes the copy there right after;</li>
+<li>live editing ("Edit together, live"): the PDF and the changes go through our server <strong>encrypted</strong>, with a
+key that exists only in the invitation link. We cannot read the content.</li>
+</ul></li>
 <li>The app has no account, no login, no ads and no advertising tracking.</li>
 <li>Text recognition (OCR) uses Google's ML Kit, which sends Google <strong>technical usage data</strong>
 (never the content of your documents).</li>
@@ -34,7 +39,8 @@ what data the app uses and where it goes.</p>
 <li>text recognized by OCR (the recognition model is inside the app);</li>
 <li>the signatures and stamps you keep;</li>
 <li>"My data" (name, ID number, e-mail, phone, address), which you type yourself to fill in forms;</li>
-<li>the recent files list and your preferences.</li>
+<li>the recent files list and your preferences;</li>
+<li>the list of live editings you joined, with their links, so you can come back to them.</li>
 </ul>
 <p>This data is not sent to us or to third parties. It is erased when you remove it in the app,
 clear the app's data or uninstall it.</p>
@@ -74,6 +80,33 @@ time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/
 including the Limited Use requirements. This information is used only to perform the conversion you asked for, is
 not used for advertising and is not passed to anyone.</p>
 
+<h2>Live editing ("Edit together, live")</h2>
+<p>With live editing, you invite other people to view, comment on or edit a PDF at the same time as you. It only
+uses the internet when you start a live editing or join one through an invitation link. How it works:</p>
+<ul>
+<li>the PDF, the file name, every change (highlights, drawings, notes, form fields and pages) and each participant's
+name are <strong>encrypted on the phone</strong> (AES-256-GCM) before they go to our server. The key is only in the
+invitation link, in the part after the "#", which the app and the browser never send to the server. So
+<strong>neither we nor the server provider can read</strong> the PDF, the changes or the names;</li>
+<li>your name comes from "My data" (or what you type when joining) and is shown to the other participants, and
+as the author of the notes and markups you make;</li>
+<li>anyone with the link joins with that link's role (view, comment or edit) and can save a copy of the PDF. Send
+the link only to the people you want. Whoever started the live editing can replace or turn off each link at any time;</li>
+<li>for the session to work, the server keeps, unencrypted: a random code for the room; a code for each phone, drawn
+at random by the app (it is not the device's number and does not identify you); each person's role; when each
+person joined and last used it; the page each person is on; the size of the PDF; and the kind, time and size of each
+change. Of the links, it keeps only a digest (hash), which can check a link but not rebuild it;</li>
+<li>the IP address of whoever creates a room is used right away to limit how many rooms each person creates
+(protection against abuse). The server provider logs technical data about each request, which may include the IP
+address and the time, and keeps it for up to 7 days;</li>
+<li><strong>when everything is deleted:</strong> as soon as whoever started the live editing ends it for everyone, or
+30 days after it was last used (a room the PDF never reached is deleted after 1 day). Copies each participant saved
+stay with them.</li>
+</ul>
+<p>The server runs on Cloudflare (Cloudflare Workers), which processes this data on our behalf, under the
+<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. The data may be processed on
+servers outside your country.</p>
+
 <h2>Android and Google Play services</h2>
 <ul>
 <li><strong>Fonts for other alphabets</strong> are downloaded by the Google Play Store when you ask for them.</li>
@@ -85,14 +118,17 @@ you choose, which follow their own privacy policies.</li>
 <h2>Permissions</h2>
 <p>The app only accesses the files you choose to open or where you choose to save. It does not ask for access to the camera,
 location, contacts or all your files. The internet permission is used by ML Kit (technical data above), by the
-Play Store to download fonts and by the Word, Excel and PowerPoint conversion, when you use it.</p>
+Play Store to download fonts, and by the Word, Excel and PowerPoint conversion and live editing, when you use
+them.</p>
 
 <h2>Children</h2>
 <p>The app is not directed to children under 13.</p>
 
 <h2>Your rights</h2>
-<p>Since we do not receive any personal data from you, we hold no data to access, correct or delete. Data kept on the
-phone is under your control. For ML Kit's technical data and your Google Drive, see Google. For any question, including under the GDPR or
+<p>Outside live editing, we do not receive any personal data from you, so we hold no data to access, correct or
+delete. For live editing, the server keeps only what is described above, almost all of it encrypted with a key we do
+not have; to delete it before the 30 days, whoever started it ends it for everyone, or you can ask by e-mail, sending
+the room's link (only the part before the "#"). Data kept on the phone is under your control. For ML Kit's technical data and your Google Drive, see Google. For any question, including under the GDPR or
 Brazil's LGPD, write to <a href="mailto:victor.forceapps@gmail.com">victor.forceapps@gmail.com</a>.</p>
 
 <h2>Changes to this policy</h2>
