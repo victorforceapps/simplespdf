@@ -94,13 +94,13 @@ como autor nas notas e marcações que você fizer;</li>
 Mande o link só para quem você quer. Quem iniciou a edição pode trocar ou desligar cada link a qualquer momento;</li>
 <li>para a sessão funcionar, o servidor guarda, sem criptografia: um código aleatório da sala; um código por
 celular, sorteado pelo app (não é o número do aparelho e não identifica você); o papel de cada um; quando cada um
-entrou e usou pela última vez; a página em que cada um está; o tamanho do PDF; e o tipo, a hora e o tamanho de
+entrou e usou pela última vez; a página em que cada um está (só enquanto está conectado); o tamanho do PDF; e o tipo, a hora e o tamanho de
 cada mudança. Dos links, guarda só um resumo (hash), que serve para conferir um link, não para refazê-lo;</li>
-<li>o endereço IP de quem cria uma sala é usado na hora para limitar quantas salas cada um cria (proteção contra
-abuso). O provedor do servidor registra dados técnicos de cada acesso, que podem incluir o endereço IP e o
+<li>o endereço IP é usado para proteção contra abuso, e o que fica guardado dele é apagado em até 1 dia. O
+provedor do servidor registra dados técnicos de cada acesso, que podem incluir o endereço IP e o
 horário, e os guarda por até 7 dias;</li>
 <li><strong>quando tudo é apagado:</strong> assim que quem iniciou a edição a encerra para todos, ou 5 dias depois
-do último uso (uma sala em que o PDF nunca chegou é apagada em 1 dia). As cópias que cada participante salvou ficam
+do último dia de uso (uma sala em que o PDF nunca chegou é apagada em 1 dia). As cópias que cada participante salvou ficam
 com ele.</li>
 </ul>
 <p>O servidor roda na Cloudflare (Cloudflare Workers), que processa esses dados em nosso nome, conforme a

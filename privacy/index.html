@@ -94,13 +94,13 @@ as the author of the notes and markups you make;</li>
 the link only to the people you want. Whoever started the live editing can replace or turn off each link at any time;</li>
 <li>for the session to work, the server keeps, unencrypted: a random code for the room; a code for each phone, drawn
 at random by the app (it is not the device's number and does not identify you); each person's role; when each
-person joined and last used it; the page each person is on; the size of the PDF; and the kind, time and size of each
+person joined and last used it; the page each person is on (only while connected); the size of the PDF; and the kind, time and size of each
 change. Of the links, it keeps only a digest (hash), which can check a link but not rebuild it;</li>
-<li>the IP address of whoever creates a room is used right away to limit how many rooms each person creates
-(protection against abuse). The server provider logs technical data about each request, which may include the IP
+<li>the IP address is used for protection against abuse, and whatever is kept of it is deleted within 1 day. The
+server provider logs technical data about each request, which may include the IP
 address and the time, and keeps it for up to 7 days;</li>
 <li><strong>when everything is deleted:</strong> as soon as whoever started the live editing ends it for everyone, or
-5 days after it was last used (a room the PDF never reached is deleted after 1 day). Copies each participant saved
+5 days after the last day it was used (a room the PDF never reached is deleted after 1 day). Copies each participant saved
 stay with them.</li>
 </ul>
 <p>The server runs on Cloudflare (Cloudflare Workers), which processes this data on our behalf, under the
