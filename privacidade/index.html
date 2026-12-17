@@ -11,7 +11,7 @@
 <main>
 <p class="lang"><a href="../privacy/">English</a></p>
 <h1>Política de Privacidade do SimplesPDF</h1>
-<p class="meta">Vigente desde 15 de dezembro de 2026</p>
+<p class="meta">Vigente desde 17 de dezembro de 2026</p>
 
 <p>O SimplesPDF é um editor de PDF para Android desenvolvido por Victor Carvalho Capanema
 (<a href="mailto:victor.forceapps@gmail.com">victor.forceapps@gmail.com</a>). Esta política explica
@@ -26,10 +26,12 @@ quais dados o app usa e para onde eles vão.</p>
 o Google o converte e o app apaga a cópia de lá em seguida;</li>
 <li>a edição ao vivo ("Editar junto, ao vivo"): o PDF e as mudanças passam pelo nosso servidor <strong>criptografados</strong>,
 com uma chave que só existe no link do convite. Nós não conseguimos ler o conteúdo;</li>
-<li>o resumo com IA ("Resumir com IA"): o texto do PDF vai para o <strong>Gemini, a IA do Google</strong>, que faz o
-resumo. O Google não usa o texto para treinar a IA, e nós não o recebemos.</li>
+<li>o resumo com IA ("Resumir com IA") e as perguntas sobre o PDF: o texto do PDF vai para o <strong>Gemini, a IA do
+Google</strong>, que responde. O Google não usa o texto para treinar a IA, e nós não o recebemos.</li>
 </ul></li>
 <li>O app não tem conta, login, anúncios nem rastreamento para publicidade.</li>
+<li>A assinatura SimplesPDF Pro é paga pelo <strong>Google Play</strong>. Nós não recebemos seus dados de pagamento,
+nome nem e-mail.</li>
 <li>O reconhecimento de texto (OCR) usa o ML Kit, do Google, que envia ao Google
 <strong>dados técnicos de uso</strong> (não o conteúdo dos seus documentos).</li>
 </ul>
@@ -43,7 +45,8 @@ resumo. O Google não usa o texto para treinar a IA, e nós não o recebemos.</l
 <li>"Meus dados" (nome, documento, e-mail, telefone, endereço), que você mesmo digita para preencher formulários;</li>
 <li>a lista de arquivos recentes e as suas preferências;</li>
 <li>a lista das edições ao vivo em que você entrou, com os links delas, para você poder voltar;</li>
-<li>os resumos com IA que você já pediu, e quantos fez no dia.</li>
+<li>os resumos com IA que você já pediu, as perguntas e respostas sobre eles, e quantos resumos e créditos usou no mês;</li>
+<li>se você tem o SimplesPDF Pro, conforme a última resposta do Google Play.</li>
 </ul>
 <p>Esses dados não são enviados a nós nem a terceiros. Eles são apagados quando você os remove no app,
 limpa os dados do app ou o desinstala.</p>
@@ -109,28 +112,45 @@ com ele.</li>
 <a href="https://www.cloudflare.com/privacypolicy/">Política de Privacidade da Cloudflare</a>. Os dados podem ser
 processados em servidores fora do Brasil.</p>
 
-<h2>Resumo com IA ("Resumir com IA")</h2>
-<p>O resumo com IA só usa a internet quando você pede um resumo. Antes de cada resumo novo, o app pergunta; na
-primeira vez, explica também para onde vai o texto. Como funciona:</p>
+<h2>Resumo com IA e perguntas sobre o PDF</h2>
+<p>O resumo com IA só usa a internet quando você pede um resumo ou faz uma pergunta sobre o PDF. Antes de cada resumo
+novo, o app pergunta; na primeira vez, explica também para onde vai o texto. Como funciona:</p>
 <ul>
 <li>vai só o <strong>texto</strong> do PDF (numa página escaneada, o texto reconhecido nela pelo OCR), com o número
 de cada página, e o idioma do app, por conexão criptografada (HTTPS). Não vão o arquivo, o nome dele, as imagens nem "Meus dados". Se o
 texto do PDF tiver dados pessoais, eles vão junto, como parte do texto;</li>
-<li>o texto vai para o Gemini, a IA do Google, pelo Firebase AI Logic, um serviço do Google, que devolve o resumo.
-<strong>Nós não recebemos o texto nem o resumo</strong>, e o nosso servidor não participa;</li>
+<li>numa pergunta sobre o PDF, vão o mesmo texto, o resumo, as últimas 6 perguntas e respostas da conversa e a
+pergunta nova;</li>
+<li>o texto vai para o Gemini, a IA do Google, pelo Firebase AI Logic, um serviço do Google, que devolve o resumo ou a
+resposta. <strong>Nós não recebemos o texto, o resumo, as perguntas nem as respostas</strong>, e o nosso servidor não
+participa;</li>
 <li>o app usa o serviço pago da API do Gemini, em que o Google <strong>não usa o texto nem o resumo para treinar ou
 melhorar os produtos dele</strong>. Segundo os termos do Google, o pedido e a resposta podem ficar registrados por um
 tempo limitado, só para detectar abuso e cumprir exigências legais;</li>
 <li>para impedir que outros usem o serviço em nome do app, cada pedido leva um atestado do Google Play (Play Integrity,
 pelo Firebase App Check) de que vem do SimplesPDF original instalado num aparelho Android. Esse atestado não identifica
 você;</li>
-<li>o resumo fica guardado <strong>só no seu celular</strong> (os 30 mais recentes), para abrir de novo sem enviar o
-texto outra vez. Ele é apagado quando você limpa os dados do app ou o desinstala;</li>
-<li>o resumo é feito por IA e pode ter erros: confira no documento.</li>
+<li>o resumo e a conversa ficam guardados <strong>só no seu celular</strong> (os 30 mais recentes), para abrir de novo
+sem enviar o texto outra vez. Eles são apagados quando você limpa os dados do app ou o desinstala;</li>
+<li>o resumo e as respostas são feitos por IA e podem ter erros: confira no documento.</li>
 </ul>
 <p>O que acontece no Google segue os <a href="https://ai.google.dev/gemini-api/terms">Termos Adicionais da API do
 Gemini</a> e a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Os dados podem ser
 processados em servidores fora do Brasil.</p>
+
+<h2>SimplesPDF Pro (assinatura)</h2>
+<p>O SimplesPDF Pro é uma assinatura opcional, com mais resumos e perguntas sobre o PDF. Como funciona:</p>
+<ul>
+<li>a compra, o pagamento, a renovação e o cancelamento são feitos pelo <strong>Google Play</strong>, com a conta Google
+da Play Store. Nós não recebemos o número do cartão nem outros dados de pagamento, seu nome ou seu e-mail;</li>
+<li>o Google Play diz ao app, no próprio celular, se essa conta tem a assinatura. O app guarda só essa resposta, para
+quando estiver sem internet, e conta no celular os créditos usados no mês;</li>
+<li>o Google nos repassa o valor das assinaturas, com relatórios de vendas (por exemplo, o número de cada pedido e o
+país);</li>
+<li>você cancela ou muda a assinatura quando quiser, no Google Play, em "Pagamentos e assinaturas".</li>
+</ul>
+<p>O que acontece no Google Play segue os <a href="https://play.google.com/about/play-terms/">Termos de Serviço do
+Google Play</a> e a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
 
 <h2>Serviços do Android e do Google Play</h2>
 <ul>
@@ -153,12 +173,11 @@ com IA, quando você os usa.</p>
 <p>Fora da edição ao vivo, não recebemos dados pessoais seus, e por isso não temos dados para consultar, corrigir ou
 excluir. Da edição ao vivo, o servidor guarda só o que está descrito acima, quase tudo criptografado com uma chave
 que não temos; para apagar antes dos 5 dias, quem iniciou a edição a encerra para todos, ou você pode pedir por
-e-mail, mandando o link da sala (só a parte antes do "#"). Os dados que ficam no celular estão sob seu controle. Sobre os dados técnicos do ML Kit, o seu Google Drive e o texto enviado para resumo, consulte o Google. Em caso de dúvida, inclusive
+e-mail, mandando o link da sala (só a parte antes do "#"). Os dados que ficam no celular estão sob seu controle. Sobre os dados técnicos do ML Kit, o seu Google Drive, o texto enviado para resumo e o pagamento da assinatura, consulte o Google. Em caso de dúvida, inclusive
 sobre a LGPD, escreva para <a href="mailto:victor.forceapps@gmail.com">victor.forceapps@gmail.com</a>.</p>
 
 <h2>Mudanças nesta política</h2>
-<p>Se o app passar a usar dados de outra forma (por exemplo, compras dentro do app), esta página será atualizada
-antes, com a nova data de vigência.</p>
+<p>Se o app passar a usar dados de outra forma, esta página será atualizada antes, com a nova data de vigência.</p>
 </main>
 </body>
 </html>
