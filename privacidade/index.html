@@ -19,15 +19,16 @@ quais dados o app usa e para onde eles vão.</p>
 
 <h2>Resumo</h2>
 <ul>
-<li>Seus documentos, fotos, assinaturas e dados pessoais <strong>ficam no seu celular</strong>. Nós não os recebemos.</li>
+<li>Seus documentos, fotos, assinaturas e dados pessoais <strong>ficam no seu celular</strong>. Nós não os guardamos.</li>
 <li>Há três exceções, e só quando você as usa:
 <ul>
 <li>a conversão de Word, Excel e PowerPoint em PDF: o arquivo vai para o <strong>seu próprio Google Drive</strong>,
 o Google o converte e o app apaga a cópia de lá em seguida;</li>
 <li>a edição ao vivo ("Editar junto, ao vivo"): o PDF e as mudanças passam pelo nosso servidor <strong>criptografados</strong>,
 com uma chave que só existe no link do convite. Nós não conseguimos ler o conteúdo;</li>
-<li>o resumo com IA ("Resumir com IA") e as perguntas sobre o PDF: o texto do PDF vai para o <strong>Gemini, a IA do
-Google</strong>, que responde. O Google não usa o texto para treinar a IA, e nós não o recebemos.</li>
+<li>o resumo com IA ("Resumir com IA") e as perguntas sobre o PDF: o texto do PDF passa pelo nosso servidor,
+<strong>sem ser guardado</strong>, a caminho do <strong>Gemini, a IA do Google</strong>, que responde. O Google não
+usa o texto para treinar a IA.</li>
 </ul></li>
 <li>O app não tem conta, login, anúncios nem rastreamento para publicidade.</li>
 <li>A assinatura SimplesPDF Pro é paga pelo <strong>Google Play</strong>. Nós não recebemos seus dados de pagamento,
@@ -45,8 +46,9 @@ nome nem e-mail.</li>
 <li>"Meus dados" (nome, documento, e-mail, telefone, endereço), que você mesmo digita para preencher formulários;</li>
 <li>a lista de arquivos recentes e as suas preferências;</li>
 <li>a lista das edições ao vivo em que você entrou, com os links delas, para você poder voltar;</li>
-<li>os resumos com IA que você já pediu, as perguntas e respostas sobre eles, e quantos resumos e créditos usou no mês;</li>
-<li>se você tem o SimplesPDF Pro, conforme a última resposta do Google Play.</li>
+<li>os resumos com IA que você já pediu e as perguntas e respostas sobre eles;</li>
+<li>se você tem o SimplesPDF Pro, conforme a última resposta do Google Play, e uma cópia do saldo de resumos e
+créditos do mês, para mostrar na tela.</li>
 </ul>
 <p>Esses dados não são enviados a nós nem a terceiros. Eles são apagados quando você os remove no app,
 limpa os dados do app ou o desinstala.</p>
@@ -121,30 +123,45 @@ de cada página, e o idioma do app, por conexão criptografada (HTTPS). Não vã
 texto do PDF tiver dados pessoais, eles vão junto, como parte do texto;</li>
 <li>numa pergunta sobre o PDF, vão o mesmo texto, o resumo, as últimas 6 perguntas e respostas da conversa e a
 pergunta nova;</li>
-<li>o texto vai para o Gemini, a IA do Google, pelo Firebase AI Logic, um serviço do Google, que devolve o resumo ou a
-resposta. <strong>Nós não recebemos o texto, o resumo, as perguntas nem as respostas</strong>, e o nosso servidor não
-participa;</li>
+<li>o texto vai para o nosso servidor, que confere o app e os créditos e o repassa ao Gemini, a IA do Google, pela API
+do Gemini; o resumo ou a resposta volta pelo mesmo caminho. <strong>O nosso servidor não guarda o texto, o resumo, as
+perguntas nem as respostas</strong>, nem os registra: do pedido, o registro tem só o tipo (resumo ou pergunta), o
+tamanho do texto e quanto da IA foi usado;</li>
 <li>o app usa o serviço pago da API do Gemini, em que o Google <strong>não usa o texto nem o resumo para treinar ou
 melhorar os produtos dele</strong>. Segundo os termos do Google, o pedido e a resposta podem ficar registrados por um
 tempo limitado, só para detectar abuso e cumprir exigências legais;</li>
 <li>para impedir que outros usem o serviço em nome do app, cada pedido leva um atestado do Google Play (Play Integrity,
-pelo Firebase App Check) de que vem do SimplesPDF original instalado num aparelho Android. Esse atestado não identifica
-você;</li>
+pelo Firebase App Check) de que vem do SimplesPDF original instalado num aparelho Android. O nosso servidor confere o
+atestado com o Google, e cada um só vale uma vez. Esse atestado não identifica você;</li>
+<li>para contar os resumos e créditos do mês, de forma que limpar os dados ou reinstalar o app não os renove, o app
+manda também o código do aparelho para o app (o identificador do Android chamado ANDROID_ID, que muda numa restauração
+de fábrica) e, se você assina o Pro, o código da compra no Google Play. O servidor guarda só um <strong>resumo
+(hash)</strong> de cada um, que não revela o código original, com os créditos usados em cada mês (dos últimos 3
+meses) e, no Pro, se a assinatura está ativa e até quando;</li>
+<li>o endereço IP é usado só para limitar o número de pedidos (proteção contra abuso) e não é guardado por nós. O
+provedor do servidor registra dados técnicos de cada acesso, que podem incluir o endereço IP e o horário, e os guarda
+por até 7 dias;</li>
 <li>o resumo e a conversa ficam guardados <strong>só no seu celular</strong> (os 30 mais recentes), para abrir de novo
 sem enviar o texto outra vez. Eles são apagados quando você limpa os dados do app ou o desinstala;</li>
-<li>o resumo e as respostas são feitos por IA e podem ter erros: confira no documento.</li>
+<li>o resumo e as respostas são feitos por IA e podem ter erros: confira no documento;</li>
+<li>nas versões do app anteriores à 2.3.0, o texto vai do celular direto ao Gemini, pelo Firebase AI Logic, um
+serviço do Google, sem passar pelo nosso servidor, e os resumos do mês são contados só no celular.</li>
 </ul>
-<p>O que acontece no Google segue os <a href="https://ai.google.dev/gemini-api/terms">Termos Adicionais da API do
-Gemini</a> e a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Os dados podem ser
-processados em servidores fora do Brasil.</p>
+<p>O nosso servidor roda na Cloudflare (Cloudflare Workers), que processa esses dados em nosso nome, conforme a
+<a href="https://www.cloudflare.com/privacypolicy/">Política de Privacidade da Cloudflare</a>. O que acontece no Google
+segue os <a href="https://ai.google.dev/gemini-api/terms">Termos Adicionais da API do Gemini</a> e a
+<a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Os dados podem ser processados em
+servidores fora do Brasil.</p>
 
 <h2>SimplesPDF Pro (assinatura)</h2>
 <p>O SimplesPDF Pro é uma assinatura opcional, com mais resumos e perguntas sobre o PDF. Como funciona:</p>
 <ul>
 <li>a compra, o pagamento, a renovação e o cancelamento são feitos pelo <strong>Google Play</strong>, com a conta Google
 da Play Store. Nós não recebemos o número do cartão nem outros dados de pagamento, seu nome ou seu e-mail;</li>
-<li>o Google Play diz ao app, no próprio celular, se essa conta tem a assinatura. O app guarda só essa resposta, para
-quando estiver sem internet, e conta no celular os créditos usados no mês;</li>
+<li>o Google Play diz ao app, no próprio celular, se essa conta tem a assinatura, e o app guarda essa resposta para
+quando estiver sem internet;</li>
+<li>para liberar os créditos do Pro, o app manda o código da compra ao nosso servidor, que confirma no Google Play se
+a assinatura está ativa e até quando (o que fica guardado está em "Resumo com IA", acima);</li>
 <li>o Google nos repassa o valor das assinaturas, com relatórios de vendas (por exemplo, o número de cada pedido e o
 país);</li>
 <li>você cancela ou muda a assinatura quando quiser, no Google Play, em "Pagamentos e assinaturas".</li>
@@ -170,8 +187,9 @@ com IA, quando você os usa.</p>
 <p>O app é destinado a maiores de 18 anos e não é direcionado a crianças nem adolescentes.</p>
 
 <h2>Seus direitos</h2>
-<p>Fora da edição ao vivo, não recebemos dados pessoais seus, e por isso não temos dados para consultar, corrigir ou
-excluir. Da edição ao vivo, o servidor guarda só o que está descrito acima, quase tudo criptografado com uma chave
+<p>Fora da edição ao vivo e da contagem de créditos da IA, não guardamos dados pessoais seus, e por isso não temos
+dados para consultar, corrigir ou excluir. Da contagem de créditos, guardamos só os resumos (hash) descritos acima,
+que não nos dizem de quem são. Da edição ao vivo, o servidor guarda só o que está descrito acima, quase tudo criptografado com uma chave
 que não temos; para apagar antes dos 5 dias, quem iniciou a edição a encerra para todos, ou você pode pedir por
 e-mail, mandando o link da sala (só a parte antes do "#"). Os dados que ficam no celular estão sob seu controle. Sobre os dados técnicos do ML Kit, o seu Google Drive, o texto enviado para resumo e o pagamento da assinatura, consulte o Google. Em caso de dúvida, inclusive
 sobre a LGPD, escreva para <a href="mailto:victor.forceapps@gmail.com">victor.forceapps@gmail.com</a>.</p>
