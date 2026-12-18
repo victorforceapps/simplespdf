@@ -74,6 +74,7 @@ li { margin: 4px 0; }
 .pill-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; }
 .pill-list li { margin: 0; font-size: 0.9rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; }
 .hero-shot { justify-self: center; width: 100%; display: flex; justify-content: center; }
+section.block .hero { padding: 0; }
 
 .phone {
   width: 100%; max-width: 280px; aspect-ratio: 9 / 16; height: auto; display: block;
