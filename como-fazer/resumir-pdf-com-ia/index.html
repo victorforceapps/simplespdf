@@ -10,7 +10,7 @@
 <meta property="og:title" content="Como resumir um PDF com IA no celular | SimplesPDF">
 <meta property="og:description" content="Passo a passo para resumir um PDF com IA no celular: do que se trata, pontos principais, datas, prazos e valores, com a página de cada ponto.">
 <meta property="og:url" content="https://simplespdf.com.br/como-fazer/resumir-pdf-com-ia/">
-<meta property="og:image" content="https://simplespdf.com.br/img/07-ai-pt.webp">
+<meta property="og:image" content="https://simplespdf.com.br/video/pt/resumir-pdf-com-ia.webp">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -34,7 +34,8 @@
     <p class="lead">Um contrato, um edital ou um laudo em poucas linhas: do que se trata, os pontos principais, as datas, prazos e valores, e o que fazer. Cada ponto traz a página de onde veio.</p>
   </div>
   <div class="guide-media">
-    <img class="phone" src="/img/07-ai-pt.webp" width="540" height="960" alt="Resumo de um contrato feito por IA, com uma pergunta respondida e a página citada">
+    <video class="phone phone-video" src="/video/pt/resumir-pdf-com-ia.mp4" poster="/video/pt/resumir-pdf-com-ia.webp" width="540" height="1228" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: resumir um pdf com ia no celular no SimplesPDF"></video>
+    <p class="media-note">No app, com o SimplesPDF Pro e um documento de exemplo.</p>
   </div>
   <div class="guide-body">
     <h2>Passo a passo</h2>
@@ -80,5 +81,12 @@
 </footer>
 
 </main>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const v of document.querySelectorAll('video[autoplay]')) {
+    v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+  }
+}
+</script>
 </body>
 </html>
