@@ -118,3 +118,50 @@ footer.site a { color: var(--muted); }
   .topbar nav .hide-sm { display: none; }
   .hero-shot .phone { max-width: 240px; }
 }
+
+/* ---------- Guides ("Como fazer") and FAQ ---------- */
+.hero-small { padding: 24px 0 32px; }
+.crumbs { color: var(--muted); font-size: 0.9rem; margin: 8px 0 0; }
+.crumbs a { color: var(--muted); }
+.guide {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0 48px;
+  grid-template-areas: "head media" "body media"; align-items: start; padding: 16px 0 48px;
+}
+.guide-head { grid-area: head; }
+.guide-media { grid-area: media; justify-self: center; position: sticky; top: 16px; text-align: center; }
+.guide-body { grid-area: body; }
+.guide h1 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.01em; margin: 8px 0 12px; }
+.guide .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 24px; }
+.guide h2 { border-top: 0; padding-top: 0; margin: 8px 0 12px; font-size: 1.3rem; }
+.phone-video { aspect-ratio: 540 / 1228; max-width: 300px; object-fit: cover; }
+.media-note { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; }
+ol.howto { list-style: none; counter-reset: step; padding: 0; margin: 0 0 24px; }
+ol.howto li { counter-increment: step; position: relative; padding: 2px 0 2px 44px; margin: 0 0 14px; }
+ol.howto li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 0.95rem;
+}
+.guide .callout { margin: 0 0 24px; }
+.guide .callout ul { padding-left: 1.1em; }
+.guide-cards { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.guide-cards li { margin: 0; }
+.guide-cards a {
+  display: flex; gap: 14px; align-items: center; height: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+  color: var(--muted); text-decoration: none; font-size: 0.95rem;
+}
+.guide-cards a:hover { border-color: var(--accent); }
+.guide-cards img { width: 60px; height: auto; aspect-ratio: 540 / 1228; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--shot-border); flex: none; }
+.guide-cards b { display: block; color: var(--text); font-size: 1.02rem; margin-bottom: 2px; }
+.more { margin: 20px 0 0; color: var(--muted); }
+.faq-list { padding-top: 8px; }
+details.faq { border-bottom: 1px solid var(--line); padding: 4px 0; }
+details.faq summary { cursor: pointer; font-weight: 600; padding: 12px 0; list-style-position: outside; }
+details.faq p { color: var(--muted); margin: 0 0 16px; max-width: 44em; }
+
+@media (max-width: 860px) {
+  .guide { grid-template-columns: 1fr; grid-template-areas: "head" "media" "body"; }
+  .guide-media { position: static; margin: 0 0 28px; }
+  .phone-video { max-width: 260px; }
+}
