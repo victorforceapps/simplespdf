@@ -24,7 +24,7 @@ quais dados o app usa e para onde eles vão.</p>
 <ul>
 <li>a conversão de Word, Excel e PowerPoint em PDF: o arquivo vai para o <strong>seu próprio Google Drive</strong>,
 o Google o converte e o app apaga a cópia de lá em seguida;</li>
-<li>a edição ao vivo ("Editar junto, ao vivo"): o PDF e as mudanças passam pelo nosso servidor <strong>criptografados</strong>,
+<li>a edição compartilhada: o PDF e as mudanças passam pelo nosso servidor <strong>criptografados</strong>,
 com uma chave que só existe no link do convite. Nós não conseguimos ler o conteúdo;</li>
 <li>o resumo com IA ("Resumir com IA") e as perguntas sobre o PDF: o texto do PDF passa pelo nosso servidor,
 <strong>sem ser guardado</strong>, a caminho do <strong>Gemini, a IA do Google</strong>, que responde. O Google não
@@ -45,7 +45,7 @@ nome nem e-mail.</li>
 <li>as assinaturas e carimbos que você guarda;</li>
 <li>"Meus dados" (nome, documento, e-mail, telefone, endereço), que você mesmo digita para preencher formulários;</li>
 <li>a lista de arquivos recentes e as suas preferências;</li>
-<li>a lista das edições ao vivo em que você entrou, com os links delas, para você poder voltar;</li>
+<li>a lista das edições compartilhadas em que você entrou, com os links delas, para você poder voltar;</li>
 <li>os resumos com IA que você já pediu e as perguntas e respostas sobre eles;</li>
 <li>se você tem o SimplesPDF Pro, conforme a última resposta do Google Play, e uma cópia do saldo de resumos e
 créditos do mês, para mostrar na tela.</li>
@@ -87,9 +87,9 @@ SimplesPDF quando quiser em <a href="https://myaccount.google.com/permissions">m
 Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Essas informações são usadas só para fazer
 a conversão que você pediu, não são usadas para publicidade e não são repassadas a ninguém.</p>
 
-<h2>Edição ao vivo ("Editar junto, ao vivo")</h2>
-<p>Com a edição ao vivo, você convida outras pessoas para ver, comentar ou editar um PDF ao mesmo tempo que você.
-Ela só usa a internet quando você inicia uma edição ao vivo ou entra numa pelo link de um convite. Como funciona:</p>
+<h2>Edição compartilhada</h2>
+<p>Com a edição compartilhada, você convida outras pessoas para ver, comentar ou editar um PDF ao mesmo tempo que você.
+Ela só usa a internet quando você inicia uma edição compartilhada ou entra numa pelo link de um convite. Como funciona:</p>
 <ul>
 <li>o PDF, o nome do arquivo, cada mudança (grifos, desenhos, notas, formulário e páginas) e o nome de cada
 participante são <strong>criptografados no celular</strong> (AES-256-GCM) antes de ir para o nosso servidor.
@@ -180,16 +180,16 @@ próprio Android e os apps que você escolher, que seguem as políticas de priva
 <h2>Permissões</h2>
 <p>O app só acessa os arquivos que você escolhe abrir ou onde escolhe salvar. Ele não pede acesso à câmera,
 localização, contatos nem a todos os seus arquivos. A permissão de internet é usada pelo ML Kit (dados técnicos acima),
-pela Play Store para baixar fontes, e pela conversão de Word, Excel e PowerPoint, pela edição ao vivo e pelo resumo
+pela Play Store para baixar fontes, e pela conversão de Word, Excel e PowerPoint, pela edição compartilhada e pelo resumo
 com IA, quando você os usa.</p>
 
 <h2>Idade</h2>
 <p>O app é destinado a maiores de 18 anos e não é direcionado a crianças nem adolescentes.</p>
 
 <h2>Seus direitos</h2>
-<p>Fora da edição ao vivo e da contagem de créditos da IA, não guardamos dados pessoais seus, e por isso não temos
+<p>Fora da edição compartilhada e da contagem de créditos da IA, não guardamos dados pessoais seus, e por isso não temos
 dados para consultar, corrigir ou excluir. Da contagem de créditos, guardamos só os resumos (hash) descritos acima,
-que não nos dizem de quem são. Da edição ao vivo, o servidor guarda só o que está descrito acima, quase tudo criptografado com uma chave
+que não nos dizem de quem são. Da edição compartilhada, o servidor guarda só o que está descrito acima, quase tudo criptografado com uma chave
 que não temos; para apagar antes dos 5 dias, quem iniciou a edição a encerra para todos, ou você pode pedir por
 e-mail, mandando o link da sala (só a parte antes do "#"). Os dados que ficam no celular estão sob seu controle. Sobre os dados técnicos do ML Kit, o seu Google Drive, o texto enviado para resumo e o pagamento da assinatura, consulte o Google. Em caso de dúvida, inclusive
 sobre a LGPD, escreva para <a href="mailto:victor.forceapps@gmail.com">victor.forceapps@gmail.com</a>.</p>
